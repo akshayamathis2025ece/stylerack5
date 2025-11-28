@@ -1,0 +1,346 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleRack – Online Clothing Showcase</title>
+
+<style>
+/* ----- GLOBAL STYLING ----- */
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: linear-gradient(135deg, #ffe5ec, #e0e7ff);
+    color: #333;
+}
+
+/* ----- NAVBAR ----- */
+nav {
+    background: #6c63ff;
+    padding: 15px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+nav h2 { margin: 0; cursor: pointer; }
+
+/* ----- PRODUCT GRID ----- */
+#home-page {
+    display: block;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+figure {
+    background: white;
+    padding: 15px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+figure:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+figure img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+figcaption {
+    margin-top: 10px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ----- BUTTONS ----- */
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #ff477e;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1453;
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ----- CART MODAL ----- */
+#cart-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100%; width: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+#cart-box {
+    background: white;
+    width: 350px;
+    padding: 20px;
+    border-radius: 14px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    align-items: center;
+}
+
+.remove-btn {
+    padding: 5px 8px;
+    background: #ff4d4d;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.close-btn {
+    background: #6c63ff;
+}
+
+#total {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #6c63ff;
+}
+
+/* ----- CHECKOUT PAGE ----- */
+#checkout-page {
+    display: none;
+    padding: 25px;
+}
+
+.checkout-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.order-summary {
+    background: #f4f4ff;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------- NAVBAR ---------- -->
+<nav>
+    <h2 onclick="showHome()">StyleRack</h2>
+    <div class="cart-icon" onclick="openCart()">
+        🛒 Cart <span id="cart-count">0</span>
+    </div>
+</nav>
+
+<!-- ---------- HOME PAGE (PRODUCT LIST) ---------- -->
+<div id="home-page">
+    <div class="products">
+        <figure data-name="Red T-Shirt" data-price="499">
+            <img src="https://via.placeholder.com/250x300/ff6b6b/ffffff?text=Red+Tshirt">
+            <figcaption>Red T-Shirt – ₹499</figcaption>
+            <button class="full-btn" onclick="addToCart(this)">Add to Cart</button>
+        </figure>
+
+        <figure data-name="Blue Hoodie" data-price="999">
+            <img src="https://via.placeholder.com/250x300/4d96ff/ffffff?text=Blue+Hoodie">
+            <figcaption>Blue Hoodie – ₹999</figcaption>
+            <button class="full-btn" onclick="addToCart(this)">Add to Cart</button>
+        </figure>
+
+        <figure data-name="Stylish Kurti" data-price="799">
+            <img src="https://via.placeholder.com/250x300/f8c102/ffffff?text=Kurti">
+            <figcaption>Stylish Kurti – ₹799</figcaption>
+            <button class="full-btn" onclick="addToCart(this)">Add to Cart</button>
+        </figure>
+
+        <figure data-name="Denim Jacket" data-price="1499">
+            <img src="https://via.placeholder.com/250x300/2d3436/ffffff?text=Denim+Jacket">
+            <figcaption>Denim Jacket – ₹1499</figcaption>
+            <button class="full-btn" onclick="addToCart(this)">Add to Cart</button>
+        </figure>
+<figure data-name="Saree" data-price="1999">
+            <img src="https://via.placeholder.com/250x300/4d96ff/ffffff?text=Saree">
+            <figcaption>Saree – ₹1999</figcaption>
+            <button class="full-btn" onclick="addToCart(this)">Add to Cart</button>
+        </figure>
+
+<figure data-name="Skirts" data-price="700">
+            <img src="https://via.placeholder.com/250x300/4d96ff/ffffff?text=Skirts">
+            <figcaption>Skirts – ₹700</figcaption>
+            <button class="full-btn" onclick="addToCart(this)">Add to Cart</button>
+        </figure>
+
+
+    </div>
+</div>
+
+<!-- ---------- CART MODAL ---------- -->
+<div id="cart-modal">
+    <div id="cart-box">
+        <h3>Your Cart</h3>
+
+        <div id="cart-items"></div>
+
+        <p id="total">Total: ₹0</p>
+
+        <button class="close-btn full-btn" onclick="closeCart()">Close</button>
+        <button class="full-btn" style="background:#00c46b" onclick="goToCheckout()">Checkout</button>
+    </div>
+</div>
+
+<!-- ---------- CHECKOUT PAGE ---------- -->
+<div id="checkout-page">
+    <div class="checkout-container">
+        <h2>Checkout</h2>
+
+        <h4>Customer Details</h4>
+        <input type="text" id="custName" placeholder="Full Name">
+        <input type="text" id="custAddress" placeholder="Address">
+        <input type="text" id="custPhone" placeholder="Phone Number">
+
+        <h4 style="margin-top:20px;">Order Summary</h4>
+        <div id="checkout-summary" class="order-summary"></div>
+
+        <button class="full-btn" style="background:#6c63ff" onclick="placeOrder()">Place Order</button>
+        <button class="full-btn" style="background:#ff4d4d" onclick="showHome()">Cancel</button>
+    </div>
+</div>
+
+<!-- ---------- JAVASCRIPT ---------- -->
+<script>
+let cart = [];
+
+// Add to cart
+function addToCart(btn) {
+    let product = btn.parentElement;
+    let name = product.getAttribute("data-name");
+    let price = Number(product.getAttribute("data-price"));
+    cart.push({ name, price });
+    updateCartUI();
+}
+
+// Remove from cart
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+// Update cart modal
+function updateCartUI() {
+    document.getElementById("cart-count").innerText = cart.length;
+    let total = 0;
+    let cartBox = document.getElementById("cart-items");
+    cartBox.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        total += item.price;
+        cartBox.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name} — ₹${item.price}</span>
+                <button class="remove-btn" onclick="removeItem(${index})">❌</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+// Open & close cart modal
+function openCart() { document.getElementById("cart-modal").style.display = "block"; }
+function closeCart() { document.getElementById("cart-modal").style.display = "none"; }
+
+// Move to checkout page
+function goToCheckout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+    closeCart();
+    showCheckout();
+}
+
+function showCheckout() {
+    document.getElementById("home-page").style.display = "none";
+    document.getElementById("checkout-page").style.display = "block";
+
+    let summary = document.getElementById("checkout-summary");
+    summary.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+        summary.innerHTML += `<p>${item.name} — ₹${item.price}</p>`;
+        total += item.price;
+    });
+
+    summary.innerHTML += `<hr><h3>Total: ₹${total}</h3>`;
+}
+
+// Back to home
+function showHome() {
+    document.getElementById("home-page").style.display = "block";
+    document.getElementById("checkout-page").style.display = "none";
+}
+
+// Place order
+function placeOrder() {
+    let name = document.getElementById("custName").value;
+    let address = document.getElementById("custAddress").value;
+    let phone = document.getElementById("custPhone").value;
+
+    if (!name || !address || !phone) {
+        alert("Please fill all details!");
+        return;
+    }
+
+    alert(`Order Placed Successfully!\nThank you, ${name}!`);
+    cart = [];
+    updateCartUI();
+    showHome();
+}
+</script>
+
+</body>
+</html>
